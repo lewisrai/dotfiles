@@ -8,3 +8,5 @@ for bdf in 0000:01:00.0 0000:01:00.1; do
 done
 
 echo 1 > /sys/devices/platform/asus-nb-wmi/dgpu_disable
+
+rm -f /usr/share/vulkan/icd.d/nvidia_icd.json
