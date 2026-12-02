@@ -64,8 +64,9 @@ Scope {
                         if (this.text) {
                             pam.password = this.text;
                             pam.start();
-                            this.text.clear();
                         }
+
+                        this.clear();
                     }
                 }
             }

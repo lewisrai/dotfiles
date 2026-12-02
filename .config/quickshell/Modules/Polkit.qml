@@ -61,7 +61,7 @@ FloatingWindow {
             }
             onAccepted: {
                 agent.flow.submit(this.text);
-                this.text.clear();
+                this.clear();
             }
         }
     }
