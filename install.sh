@@ -1,6 +1,6 @@
 #!/bin/bash
 
-if [ "$(id -u)" -ne 0 ]; then
+if [ "$(id -u)" -eq 0 ]; then
     exit 1
 fi
 
@@ -144,7 +144,8 @@ sudo pacman -Rsn $(comm -12 <(pacman -Qq | sort) <(pacman -Slq multilib | sort))
 
 sudo sed -i '/^\[multilib\]/,+1 s/^/#/' /etc/pacman.conf
 
-cd ~/projects/xorg-xwayland-dummy/ makepkg -si
+cd ~/projects/xorg-xwayland-dummy/
+makepkg -si
 cd ~/
 
 sudo pacman -Syyu "${install[@]}" --noconfirm
