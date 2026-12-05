@@ -1,12 +1,20 @@
+#!/bin/bash
+
+if [ "$(id -u)" -ne 0 ]; then
+    exit 1
+fi
+
 set -eo pipefail
 
 install=(
     '7zip'
     'asusctl'
+    'bash-completion'
     'biber'
     'biome'
     'blueman'
     'brightnessctl'
+    'btop'
     'bun'
     'cmake'
     'easyeffects'
@@ -47,6 +55,7 @@ install=(
     'pwvucontrol'
     'quickshell'
     'qt6ct'
+    'ripgrep'
     'rust'
     'rust-analyzer'
     'texstudio'
@@ -59,15 +68,10 @@ install=(
 )
 
 remove=(
-    'cachyos-plymouth-bootanimation'
-    'cachyos-plymouth-theme'
     'linux-cachyos-lts'
     'linux-cachyos-lts-headers'
     'linux-cachyos-lts-nvidia-open'
     'linux-firmware'
-    'networkmanager'
-    'plymouth'
-    'power-profiles-daemon'
     'switcheroo-control'
 )
 
@@ -130,25 +134,17 @@ sudo sed -i -e 's|uk|uk-custom|' /etc/vconsole.conf
 
 sudo systemctl mask nvidia-powerd.service
 
-sudo sed -i -e 's|#AutoEnable=true|AutoEnable=false|' /etc/bluetooth/main.conf
-sed -i -e 's|#DNS=|DNS=9.9.9.9|' -e 's|#FallbackDNS.*|FallbackDNS=149.112.112.112|' /etc/systemd/resolved.conf
+sudo sed -i -e 's|timeout 5|timeout 0|' /boot/loader/loader.conf
+sudo sed -i -e 's|splash"|vt.default_red=30,243,166,249,137,203,137,205,30,243,166,249,137,203,137,205 vt.default_grn=30,139,227,226,180,166,220,214,30,139,227,226,180,166,220,214 vt.default_blu=46,168,161,175,250,247,235,244,46,168,161,175,250,247,235,244 vt.cur_default=0x641517 i915.force_probe=!46a6 xe.force_probe=46a6 ipv6.disable=1 kexec_load_disabled rcutree.enable_rcu_lazy=1 split_lock_detect=off systemd.zram=0"|' /etc/sdboot-manage.conf
 
-sed -i -e 's|timeout 5|timeout 0' /boot/loader/loader.conf
-sudo sed -i -e 's|splash"|vt.default_red=30,243,166,249,137,203,137,205,30,243,166,249,137,203,137,205 vt.default_grn=30,139,227,226,180,166,220,214,30,139,227,226,180,166,220,214 vt.default_blu=46,168,161,175,250,247,235,244,46,168,161,175,250,247,235,244 vt.cur_default=0x641517 i915.force_probe=!46a6 xe.force_probe=46a6 ipv6.disable=1 kexec_load_disabled rcutree.enable_rcu_lazy=1 split_lock_detect=off systemd.zram=0"|' /etc/default/limine
-#sudo touch /usr/lib/firmware/qat_6xxx.bin
-#sudo sed -i -e 's|, *lts, *fallback, *Snapshots||' /etc/default/limine
-#sudo sed -i -e 's|plymouth ||' /etc/mkinitcpio.conf
-#sudo sh -c 'echo ENABLE_UKI=yes >> /etc/default/limine'
-
-mkdir ~/desktop/ ~/documents/ ~/downloads/ ~/music/ ~/pictures/ ~/public/ ~/templates/ ~/videos/
+mkdir -p ~/desktop/ ~/documents/ ~/downloads/ ~/music/ ~/pictures/ ~/public/ ~/templates/ ~/videos/
 
 sudo pacman -Rsn "${remove[@]}" --noconfirm
 sudo pacman -Rsn $(comm -12 <(pacman -Qq | sort) <(pacman -Slq multilib | sort)) --noconfirm
 
-sudo sed -i -e '|[multilib]|#[multilib]|' -e '|Include = /etc/pacman.d/mirrorlist|#Include = /etc/pacman.d/mirrorlist|' /etc/pacman.conf
+sudo sed -i '/^\[multilib\]/,+1 s/^/#/' /etc/pacman.conf
 
-cd ~/projects/xorg-xwayland-dummy/
-makepkg -si
+cd ~/projects/xorg-xwayland-dummy/ makepkg -si
 cd ~/
 
 sudo pacman -Syyu "${install[@]}" --noconfirm
@@ -160,4 +156,9 @@ asusctl aura power keyboard --awake
 
 sudo systemctl enable --now asusd.service asus-shutdown.service no-turbo.service set-powersave.service
 
+sudo sed -i -e 's|#AutoEnable=true|AutoEnable=false|' /etc/bluetooth/main.conf
+sudo sed -i -e 's|#DNS=|DNS=9.9.9.9|' -e 's|#FallbackDNS.*|FallbackDNS=149.112.112.112|' /etc/systemd/resolved.conf
+
 sudo sdboot-manage gen
+
+sudo ./gpu-switch.sh

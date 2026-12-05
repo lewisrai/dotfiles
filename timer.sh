@@ -1,3 +1,5 @@
+#!/bin/bash
+
 if [[ "$1" == "s" ]]; then
     actions=(
         '30 deep bends + sholder rolls'

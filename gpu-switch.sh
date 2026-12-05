@@ -1,3 +1,5 @@
+#!/bin/bash
+
 if [ "$(id -u)" -ne 0 ]; then
     exit 1
 fi
@@ -11,7 +13,7 @@ if asusctl armoury get gpu_mux_mode | grep -q '(1)' && asusctl armoury get dgpu_
 
     asusctl armoury set gpu_mux_mode 0
     asusctl armoury set dgpu_disable 0
-elif asusctl armoury get gpu_mux_mode | grep -q '(0)' && asusctl armoury get dgpu_disable | grep -q '(0)'; then
+else
     sudo systemctl enable persist-dgpu-disable.service
 
     cat << 'EOF' | sudo tee -i /etc/modprobe.d/persist-dgpu-disable.conf

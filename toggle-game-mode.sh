@@ -1,3 +1,5 @@
+#!/bin/bash
+
 if grep 'refresh = 60' ~/.config/mango/config.toml; then
     sed -i -e 's|refresh = 60|refresh = 165|' ~/.config/mango/config.toml
     mmsg dispatch reload_config
