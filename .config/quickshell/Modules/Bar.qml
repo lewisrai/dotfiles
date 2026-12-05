@@ -36,7 +36,7 @@ PanelWindow {
     }
 
     StyledRectangle {
-        width: 150
+        width: 162
         x: 1205
 
         BarClock {
