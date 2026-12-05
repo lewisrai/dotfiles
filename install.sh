@@ -1,3 +1,5 @@
+set -eo pipefail
+
 install=(
     '7zip'
     'asusctl'
@@ -13,7 +15,6 @@ install=(
     'fcitx5-mozc'
     'ggml-vulkan'
     'git-credential-oauth'
-    'gtksourceview5'
     'gvfs'
     'gvfs-mtp'
     'helium-browser-bin'
