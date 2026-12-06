@@ -140,8 +140,8 @@ sudo sed -i -e 's|splash"|vt.default_red=30,243,166,249,137,203,137,205,30,243,1
 mkdir -p ~/desktop/ ~/documents/ ~/downloads/ ~/music/ ~/pictures/ ~/public/ ~/templates/ ~/videos/
 
 sudo pacman -Rsn "${remove[@]}" --noconfirm
-sudo pacman -Rsn $(comm -12 <(pacman -Qq | sort) <(pacman -Slq multilib | sort)) --noconfirm
 
+sudo pacman -Rsn $(comm -12 <(pacman -Qq | sort) <(pacman -Slq multilib | sort)) --noconfirm
 sudo sed -i '/^\[multilib\]/,+1 s/^/#/' /etc/pacman.conf
 
 cd ~/projects/xorg-xwayland-dummy/

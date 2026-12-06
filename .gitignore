@@ -56,7 +56,8 @@
 !.gitconfig
 !.gitignore
 !gpu-switch.sh
-!install.sh
+!install-desktop.sh
+!install-laptop.sh
 !persist-dgpu-disable.sh
 !timer.sh
 !toggle-game-mode.sh
