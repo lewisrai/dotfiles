@@ -83,6 +83,8 @@ title = "^launcher|polkit$"
 is_floating = 1
 
 [bind.default]
+"CTRL+SHIFT+ESCAPE" = "spawn,foot btop"
+
 "SUPER+q" = "killclient"
 "SUPER+w" = "spawn,hyprshot -m window"
 "SUPER+e" = "spawn,strata"
