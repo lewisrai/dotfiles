@@ -7,7 +7,7 @@ mouse_accel_profile = 0
 trackpad_natural_scrolling = 1
 
 auto_reload_config = 0
-drag_tile_small = 0
+drag_tile_to_tile = 0
 drag_corner = 0
 drag_warp_cursor = 0
 
