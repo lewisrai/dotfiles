@@ -18,6 +18,7 @@ install=(
     'gvfs-mtp'
     'helium-browser-bin'
     'impala'
+    'kew'
     'mangohud'
     'mangowm'
     'mimalloc'
