@@ -42,16 +42,6 @@ remove=(
     'linux-cachyos-lts-nvidia-open'
 )
 
-cat << 'EOF' | sudo tee -i /etc/iwd/main.conf
-[General]
-AddressRandomization=network
-AlwaysRandomizeAddress=true
-EnableNetworkConfiguration=true
-
-[Network]
-EnableIPv6=false
-EOF
-
 sudo sed -i -e 's|timeout 5|timeout 0|' /boot/loader/loader.conf
 sudo sed -i -e 's|splash"|vt.default_red=30,243,166,249,137,203,137,205,30,243,166,249,137,203,137,205 vt.default_grn=30,139,227,226,180,166,220,214,30,139,227,226,180,166,220,214 vt.default_blu=46,168,161,175,250,247,235,244,46,168,161,175,250,247,235,244 vt.cur_default=0x641517 ipv6.disable=1 kexec_load_disabled split_lock_detect=off systemd.zram=0"|' /etc/sdboot-manage.conf
 
