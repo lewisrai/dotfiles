@@ -55,5 +55,3 @@ sudo pacman -Scc --noconfirm
 sudo sed -i -e 's|#DNS=|DNS=9.9.9.9|' -e 's|#FallbackDNS.*|FallbackDNS=149.112.112.112|' /etc/systemd/resolved.conf
 
 sudo sdboot-manage gen
-
-sudo ./gpu-switch.sh
