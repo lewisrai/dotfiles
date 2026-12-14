@@ -32,7 +32,7 @@ ShellRoot {
 
         Image {
             anchors.fill: parent
-            source: "wallpaper.png"
+            source: "wallpaper-laptop.png"
         }
     }
 }
