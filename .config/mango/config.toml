@@ -89,13 +89,15 @@ is_floating = 1
 "SUPER+w" = "spawn,hyprshot -m window"
 "SUPER+e" = "spawn,strata"
 "SUPER+r" = "spawn,hyprshot -m region"
+"SUPER+u" = "zoom"
 
 "SUPER+f" = "togglefullscreen"
 "SUPER+RETURN" = "spawn,foot"
 
+"SUPER+v" = "spawn,yapfast"
 "SUPER+b" = "spawn,helium-browser"
 "SUPER+n" = "spawn,foot nvim"
-"SUPER+m" = "zoom"
+"SUPER+n" = "spawn,foot kew"
 
 "SUPER+SPACE" = "spawn_shell,qs ipc call launcher open"
 
