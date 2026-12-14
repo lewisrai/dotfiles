@@ -54,6 +54,12 @@ sudo pacman -Scc --noconfirm
 
 sudo sed -i -e 's|#DNS=|DNS=9.9.9.9|' -e 's|#FallbackDNS.*|FallbackDNS=149.112.112.112|' /etc/systemd/resolved.conf
 
-sed -i -e 's| "hypridle -q",||' -e 's|mouse_accel_speed = 0.0|mouse_accel_speed = -0.5|' -e 's|name = "^eDP-1$"|name = "^DP-1$"|' -e 's|height = 1600|height = 1440|' -e 's|refresh = 60|refresh = 180|' -e 's|vrr = 0|vrr = 1|' ~/.config/mango/config.toml
+sed -i -e 's| "hypridle -q",||' -e 's|name = "^eDP-1$"|name = "^DP-2$"|' -e 's|height = 1600|height = 1440|' -e 's|refresh = 60|refresh = 180|' -e 's|vrr = 0|vrr = 1|' ~/.config/mango/config.toml
+
+sed -i -e 's|laptop|desktop|' ~/.config/btop/btop.conf
+sed -i -e 's|laptop|desktop|' ~/.config/mango/config.toml
+sed -i -e 's|laptop|desktop|' ~/.config/qt6ct/qt6ct.conf
+
+sed -i -e 's|eDP-1|DP-2|' ~/.config/quickshell/Modules/BarActiveTag.qml
 
 sudo sdboot-manage gen
