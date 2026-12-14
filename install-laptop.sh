@@ -27,7 +27,6 @@ install=(
     'gvfs-mtp'
     'helium-browser-bin'
     'hunspell-en_gb'
-    'hypridle'
     'hyprshot'
     'impala'
     'imv'

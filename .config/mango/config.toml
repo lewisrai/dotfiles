@@ -97,7 +97,7 @@ is_floating = 1
 "SUPER+v" = "spawn,yapfast"
 "SUPER+b" = "spawn,helium-browser"
 "SUPER+n" = "spawn,foot nvim"
-"SUPER+n" = "spawn,foot kew"
+"SUPER+m" = "spawn,foot kew"
 
 "SUPER+SPACE" = "spawn_shell,qs ipc call launcher open"
 
@@ -126,14 +126,14 @@ is_floating = 1
 "SUPER+SHIFT+8" = "tag,8"
 "SUPER+SHIFT+9" = "tag,9"
 
-"SUPER+SHIFT+l" = "spawn,loginctl lock-session"
+"SUPER+SHIFT+l" = "spawn,qs ipc call lock lock"
 
 [bind.default.lock]
 "SUPER+SHIFT+r" = "spawn_shell,asusctl profile set quiet; asusctl armoury set panel_overdrive 0; systemctl reboot"
 "SUPER+SHIFT+o" = "spawn_shell,asusctl profile set quiet; asusctl armoury set panel_overdrive 0; loginctl terminate-session ''"
 "SUPER+SHIFT+p" = "spawn_shell,asusctl profile set quiet; asusctl armoury set panel_overdrive 0; systemctl poweroff"
 
-"SUPER+SHIFT+s" = "spawn_shell,systemd-ac-power || systemctl suspend"
+"SUPER+SHIFT+s" = "spawn_shell,qs ipc call lock lock && systemd-ac-power || systemctl suspend"
 "SUPER+SHIFT+d" = "spawn,brightnessctl set 1%"
 
 "SUPER+SHIFT+v" = "spawn_shell,if wg show; then pkexec sh -c 'wg-quick up laptop'; else pkexec sh -c 'wg-quick down laptop'; fi"
