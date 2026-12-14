@@ -37,7 +37,7 @@ Scope {
         WlSessionLockSurface {
             Image {
                 anchors.fill: parent
-                source: "../wallpaper.png"
+                source: "../wallpaper-laptop.png"
             }
 
             StyledRectangle {

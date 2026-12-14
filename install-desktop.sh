@@ -61,8 +61,11 @@ sed -i -e 's|"gb"|"us"|' -e '/xkb_rules_options/d' -e 's|name = "^eDP-1$"|name =
 sed -i -e 's|/laptop/|/desktop/|' ~/.config/btop/btop.conf
 sed -i -e 's|/laptop/|/desktop/|' ~/.config/qt6ct/qt6ct.conf
 sed -i -e 's|eDP-1|DP-2|' ~/.config/quickshell/Modules/BarActiveTag.qml
+sed -i -e 's|wallpaper-laptop|wallpaper-desktop|' ~/.config/quickshell/Modules/Lock.qml
 sed -i -e 's|wallpaper-laptop|wallpaper-desktop|' ~/.config/quickshell/shell.qml
 
 rm -rf .git/
+
+sudo mkdir -p /mnt/data/
 
 sudo sdboot-manage gen
