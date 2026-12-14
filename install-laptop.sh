@@ -36,9 +36,6 @@ install=(
     'krita'
     'lazygit'
     'libreoffice-fresh'
-    'linux-firmware-intel'
-    'linux-firmware-nvidia'
-    'linux-firmware-other'
     'llama-cpp'
     'lsp-plugins-lv2'
     'lua-language-server'
@@ -71,7 +68,6 @@ remove=(
     'linux-cachyos-lts'
     'linux-cachyos-lts-headers'
     'linux-cachyos-lts-nvidia-open'
-    'linux-firmware'
     'switcheroo-control'
 )
 
