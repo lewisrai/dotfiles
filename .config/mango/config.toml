@@ -4,7 +4,6 @@ exec_once = ["fcitx5", "quickshell"]
 xkb_rules_layout = "gb"
 xkb_rules_options = "caps:escape"
 mouse_accel_profile = 0
-mouse_accel_speed = 0.0
 trackpad_natural_scrolling = 1
 
 auto_reload_config = 0
