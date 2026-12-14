@@ -31,7 +31,7 @@
 !.config/quickshell/**/*
 !.config/strata/
 !.config/strata/settings.toml
-!.config/easyeffectsrc
+!.config/*
 
 !.icons/
 !.icons/**/*
