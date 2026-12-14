@@ -25,6 +25,7 @@ install=(
     'nvim'
     'nwg-look'
     'otf-firamono-nerd'
+    'pipewire-alsa'
     'poppler-glib'
     'proton-cachyos-slr'
     'pwvucontrol'
