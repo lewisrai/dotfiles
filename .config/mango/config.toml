@@ -1,5 +1,5 @@
 [global]
-exec_once = ["fcitx5", "hypridle -q", "quickshell"]
+exec_once = ["fcitx5", "quickshell"]
 
 xkb_rules_layout = "gb"
 xkb_rules_options = "caps:escape"
