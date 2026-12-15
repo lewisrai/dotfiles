@@ -136,7 +136,7 @@ is_floating = 1
 "SUPER+SHIFT+s" = "spawn_shell,qs ipc call lock lock && systemd-ac-power || systemctl suspend"
 "SUPER+SHIFT+d" = "spawn,brightnessctl set 1%"
 
-"SUPER+SHIFT+v" = "spawn_shell,if wg show; then pkexec sh -c 'wg-quick up laptop'; else pkexec sh -c 'wg-quick down laptop'; fi"
+"SUPER+SHIFT+v" = "spawn_shell,if wg show; then pkexec sh -c 'wg-quick up wgconfig'; else pkexec sh -c 'wg-quick down wgconfig'; fi"
 "SUPER+SHIFT+b" = "spawn,brightnessctl set 50%"
 
 "XF86AudioLowerVolume" = "spawn,wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
