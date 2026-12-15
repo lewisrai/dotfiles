@@ -28,6 +28,7 @@ install=(
     'pipewire-alsa'
     'pipewire-pulse'
     'poppler-glib'
+    'prismlauncher'
     'proton-cachyos-slr'
     'pwvucontrol'
     'qbittorrent'
@@ -60,13 +61,24 @@ sudo sed -i -e 's|#DNS=|DNS=9.9.9.9|' -e 's|#FallbackDNS.*|FallbackDNS=149.112.1
 
 sudo systemctl enable --now scx.service
 
-sed -i -e 's|"gb"|"us"|' -e '/xkb_rules_options/d' -e 's|name = "^eDP-1$"|name = "^DP-2$"|' -e 's|height = 1600|height = 1440|' -e 's|refresh = 60|refresh = 180|' -e 's|vrr = 0|vrr = 1|' ~/.config/mango/config.toml
-
 sed -i -e 's|/laptop/|/desktop/|' ~/.config/btop/btop.conf
+sed -i -e 's|"gb"|"us"|' -e '/xkb_rules_options/d' -e 's|name = "^eDP-1$"|name = "^DP-2$"|' -e 's|height = 1600|height = 1440|' -e 's|refresh = 60|refresh = 180|' -e 's|vrr = 0|vrr = 1|' ~/.config/mango/config.toml
 sed -i -e 's|/laptop/|/desktop/|' ~/.config/qt6ct/qt6ct.conf
 sed -i -e 's|eDP-1|DP-2|' ~/.config/quickshell/Modules/BarActiveTag.qml
 sed -i -e 's|wallpaper-laptop|wallpaper-desktop|' ~/.config/quickshell/Modules/Lock.qml
 sed -i -e 's|wallpaper-laptop|wallpaper-desktop|' ~/.config/quickshell/shell.qml
+
+cat << 'EOF' | sudo tee -i /etc/pipewire/pipewire.conf.d/10-low-latency.conf
+context.properties = {
+    default.clock.quantum = 32
+    default.clock.force-quantum = 32
+    default.clock.min-quantum = 32
+    default.clock.max-quantum = 32
+
+    default.clock.rate = 48000
+    default.clock.allowed-rates = [ 48000 ]
+}
+EOF
 
 rm -rf .git/
 
