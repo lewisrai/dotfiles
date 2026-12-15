@@ -26,12 +26,14 @@ install=(
     'nwg-look'
     'otf-firamono-nerd'
     'pipewire-alsa'
+    'pipewire-pulse'
     'poppler-glib'
     'proton-cachyos-slr'
     'pwvucontrol'
     'qbittorrent'
     'quickshell'
     'qt6ct'
+    'scx-scheds'
     'steam'
     'wireguard-tools'
     'xdg-desktop-portal-wlr'
@@ -53,7 +55,10 @@ sudo pacman -Rsn "${remove[@]}" --noconfirm
 sudo pacman -Syyu "${install[@]}" --noconfirm
 sudo pacman -Scc --noconfirm
 
+sudo sed -i -e 's|scx_cosmos|scx_cake|' /etc/default/scx
 sudo sed -i -e 's|#DNS=|DNS=9.9.9.9|' -e 's|#FallbackDNS.*|FallbackDNS=149.112.112.112|' /etc/systemd/resolved.conf
+
+sudo systemctl enable --now scx.service
 
 sed -i -e 's| laptop| desktop|' ~/.config/mango/config.toml
 sed -i -e 's|"gb"|"us"|' -e '/xkb_rules_options/d' -e 's|name = "^eDP-1$"|name = "^DP-2$"|' -e 's|height = 1600|height = 1440|' -e 's|refresh = 60|refresh = 180|' -e 's|vrr = 0|vrr = 1|' -e 's| laptop| desktop|' ~/.config/mango/config.toml
