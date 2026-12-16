@@ -127,8 +127,6 @@ sudo sed -i -e 's|Caps_Lock|Escape|' /usr/share/kbd/keymaps/uk-custom.map
 sudo gzip /usr/share/kbd/keymaps/uk-custom.map
 sudo sed -i -e 's|uk|uk-custom|' /etc/vconsole.conf
 
-sudo systemctl mask nvidia-powerd.service
-
 sudo sed -i -e 's|timeout 5|timeout 0|' /boot/loader/loader.conf
 sudo sed -i -e 's|splash"|vt.default_red=30,243,166,249,137,203,137,205,30,243,166,249,137,203,137,205 vt.default_grn=30,139,227,226,180,166,220,214,30,139,227,226,180,166,220,214 vt.default_blu=46,168,161,175,250,247,235,244,46,168,161,175,250,247,235,244 vt.cur_default=0x641517 i915.force_probe=!46a6 xe.force_probe=46a6 ipv6.disable=1 kexec_load_disabled rcutree.enable_rcu_lazy=1 split_lock_detect=off systemd.zram=0"|' /etc/sdboot-manage.conf
 
@@ -151,6 +149,7 @@ asusctl aura effect static --colour f5c2e7
 asusctl aura power keyboard --awake
 
 sudo systemctl enable --now asusd.service asus-shutdown.service no-turbo.service set-powersave.service
+sudo systemctl mask ananicy-cpp.service nvidia-powerd.service
 
 sudo sed -i -e 's|#AutoEnable=true|AutoEnable=false|' /etc/bluetooth/main.conf
 sudo sed -i -e 's|#DNS=|DNS=9.9.9.9|' -e 's|#FallbackDNS.*|FallbackDNS=149.112.112.112|' /etc/systemd/resolved.conf
