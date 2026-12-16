@@ -62,6 +62,10 @@ sudo sed -i -e 's|#DNS=|DNS=9.9.9.9|' -e 's|#FallbackDNS.*|FallbackDNS=149.112.1
 sudo systemctl enable --now scx.service
 sudo systemctl mask ananicy-cpp.service
 
+rm -rf .git/
+
+sudo mkdir -p /mnt/data/
+
 sed -i -e 's|/laptop/|/desktop/|' ~/.config/btop/btop.conf
 sed -i -e 's|"gb"|"us"|' -e '/xkb_rules_options/d' -e 's|name = "^eDP-1$"|name = "^DP-2$"|' -e 's|height = 1600|height = 1440|' -e 's|refresh = 60|refresh = 180|' -e 's|vrr = 0|vrr = 1|' ~/.config/mango/config.toml
 sed -i -e 's|/laptop/|/desktop/|' ~/.config/qt6ct/qt6ct.conf
@@ -71,21 +75,40 @@ sed -i -e 's|wallpaper-laptop|wallpaper-desktop|' ~/.config/quickshell/shell.qml
 
 cat << 'EOF' | sudo tee -i /etc/pipewire/pipewire.conf.d/10-low-latency.conf
 context.properties = {
-    default.clock.quantum = 256
-    default.clock.force-quantum = 256
-    default.clock.min-quantum = 256
-    default.clock.max-quantum = 256
+  default.clock.quantum = 256
+  default.clock.min-quantum = 256
+  default.clock.max-quantum = 256
 
-    default.clock.rate = 48000
-    default.clock.force-rate = 48000
-    default.clock.allowed-rates = [ 48000 ]
+  default.clock.rate = 48000
+  default.clock.allowed-rates = [ 48000 ]
 }
 EOF
 
 mkdir -p /etc/wireplumber/wireplumber.conf.d/
 
-rm -rf .git/
-
-sudo mkdir -p /mnt/data/
+cat << 'EOF' | sudo tee -i /etc/wireplumber/wireplumber.conf.d/10-devices.conf
+monitor.alsa.rules = [
+  {
+    matches = [
+      { device.name = "alsa_card.pci-0000_07_00.1" }
+    ]
+    actions = {
+      update-props = {
+        device.disabled = true
+      }
+    }
+  }
+  {
+    matches = [
+      { node.name = "~alsa_(output|input).*" }
+    ]
+    actions = {
+      update-props = {
+        session.suspend-timeout-seconds = 0
+      }
+    }
+  }
+]
+EOF
 
 sudo sdboot-manage gen
