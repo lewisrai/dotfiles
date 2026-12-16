@@ -35,7 +35,10 @@
 !.config/quickshell/**/*
 !.config/strata/
 !.config/strata/settings.toml
-!.config/*
+!.config/easyeffectsrc
+!.config/mimeapps.list
+!.config/user-dirs.dirs
+!.config/user-dirs.locale
 
 !.icons/
 !.icons/**/*
