@@ -9,6 +9,7 @@ set -eo pipefail
 install=(
     '7zip'
     'bash-completion'
+    'breeze-icons'
     'btop'
     'faugus-launcher'
     'foot'
@@ -19,6 +20,7 @@ install=(
     'helium-browser-bin'
     'kew'
     'lact'
+    'lazygit'
     'mangohud'
     'mangowm'
     'mimalloc'
