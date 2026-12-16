@@ -71,15 +71,18 @@ sed -i -e 's|wallpaper-laptop|wallpaper-desktop|' ~/.config/quickshell/shell.qml
 
 cat << 'EOF' | sudo tee -i /etc/pipewire/pipewire.conf.d/10-low-latency.conf
 context.properties = {
-    default.clock.quantum = 32
-    default.clock.force-quantum = 32
-    default.clock.min-quantum = 32
-    default.clock.max-quantum = 32
+    default.clock.quantum = 256
+    default.clock.force-quantum = 256
+    default.clock.min-quantum = 256
+    default.clock.max-quantum = 256
 
     default.clock.rate = 48000
+    default.clock.force-rate = 48000
     default.clock.allowed-rates = [ 48000 ]
 }
 EOF
+
+mkdir -p /etc/wireplumber/wireplumber.conf.d/
 
 rm -rf .git/
 
