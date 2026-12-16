@@ -1,6 +1,10 @@
 **/*
 
 !.config/
+!.config/audacious/
+!.config/audacious/config
+!.config/audacious/plugin-registry
+!.config/audacious/QtUi.conf
 !.config/btop/
 !.config/btop/**/*
 !.config/foot/
@@ -15,8 +19,6 @@
 !.config/gtk-4.0/*
 !.config/imv/
 !.config/imv/*
-!.config/kew/
-!.config/kew/kewrc
 !.config/lazygit/
 !.config/lazygit/*
 !.config/mango/

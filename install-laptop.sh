@@ -141,7 +141,7 @@ cd ~/projects/xorg-xwayland-dummy/
 makepkg -si
 cd ~/
 
-sudo pacman -Syyu "${install[@]}" --noconfirm
+sudo pacman -Syyu "${install[@]}"
 sudo pacman -Scc --noconfirm
 
 asusctl battery limit 80

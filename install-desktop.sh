@@ -8,6 +8,7 @@ set -eo pipefail
 
 install=(
     '7zip'
+    'audacious'
     'bash-completion'
     'breeze-icons'
     'btop'
@@ -18,7 +19,6 @@ install=(
     'gvfs'
     'gvfs-mtp'
     'helium-browser-bin'
-    'kew'
     'lact'
     'lazygit'
     'mangohud'
@@ -27,7 +27,6 @@ install=(
     'nvim'
     'nwg-look'
     'otf-firamono-nerd'
-    'pipewire-alsa'
     'pipewire-pulse'
     'poppler-glib'
     'prismlauncher'
@@ -55,7 +54,7 @@ mkdir -p ~/desktop/ ~/documents/ ~/downloads/ ~/music/ ~/pictures/ ~/public/ ~/t
 
 sudo pacman -Rsn "${remove[@]}" --noconfirm
 
-sudo pacman -Syyu "${install[@]}" --noconfirm
+sudo pacman -Syyu "${install[@]}"
 sudo pacman -Scc --noconfirm
 
 sudo sed -i -e 's|scx_cosmos|scx_cake|' /etc/default/scx
