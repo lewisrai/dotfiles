@@ -5,8 +5,6 @@ alias install='sudo pacman -Syu'
 alias remove='sudo pacman -Rsn'
 alias update='sudo pacman -Syu'
 
-alias clean='rm -rf ~/.bun ~/.cache/ ~/.cargo/ ~/.npm/ ~/.nv/ ~/.pki/ ~/.texlive/; history -c; sudo pacman -Scc --noconfirm;'
-
 alias bun='bun --bun'
 alias bunx='bunx --bun'
 alias snvim='sudo nvim --clean'
