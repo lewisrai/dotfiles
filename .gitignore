@@ -23,6 +23,8 @@
 !.config/lazygit/*
 !.config/mango/
 !.config/mango/config.toml
+!.config/MangoHud/
+!.config/MangoHud/*
 !.config/mpv/
 !.config/mpv/*
 !.config/nvim/
