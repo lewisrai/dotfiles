@@ -3,7 +3,8 @@ exec_once = ["fcitx5", "quickshell"]
 
 xkb_rules_layout = "gb"
 xkb_rules_options = "caps:escape"
-mouse_accel_profile = 0
+mouse_accel_profile = 1
+mouse_accel_speed = -0.75
 trackpad_natural_scrolling = 1
 
 auto_reload_config = 0
@@ -98,7 +99,7 @@ is_floating = 1
 "SUPER+v" = "spawn,yapfast"
 "SUPER+b" = "spawn,helium-browser"
 "SUPER+n" = "spawn,foot nvim"
-"SUPER+m" = "spawn,foot kew"
+"SUPER+m" = "spawn,audacious"
 
 "SUPER+SPACE" = "spawn_shell,qs ipc call launcher open"
 
