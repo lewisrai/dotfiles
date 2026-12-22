@@ -41,6 +41,7 @@ install=(
     'mangowm'
     'mingw-w64-gcc'
     'mpv'
+    'npm'
     'nvim'
     'nwg-look'
     'obs-studio'
