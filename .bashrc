@@ -13,6 +13,8 @@ alias gemma4='llama-server --threads 6 --ctx-size 16384 --flash-attn on --load-m
 
 alias qmlformat='/usr/lib/qt6/bin/qmlformat -n -S --objects-spacing --functions-spacing'
 
+alias steamvrdisablepreload='sed -ri "s|(\"preload\".*)true|\1false|g" ~/.steam/steam/steamapps/common/SteamVR/drivers/lighthouse/resources/webhelperoverlays.json ~/.steam/steam/steamapps/common/SteamVR/resources/webhelperoverlays.json'
+
 restart() { pkill "$1"; "$@" & disown; }
 
 PS1='\[\e[1;35m\][\u@\h \W]\$\[\e[m\] '
