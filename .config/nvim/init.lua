@@ -99,7 +99,7 @@ vim.api.nvim_exec2("autocmd CursorMovedI * lua Center_Cursor(true)", {})
 vim.api.nvim_exec2("autocmd TermClose * bd!", {})
 vim.api.nvim_exec2("autocmd TermOpen * setlocal nonumber norelativenumber signcolumn=no", {})
 vim.api.nvim_exec2("autocmd TermOpen * startinsert", {})
-vim.api.nvim_exec2("autocmd TextYankPost * lua vim.highlight.on_yank()", {})
+vim.api.nvim_exec2("autocmd TextYankPost * lua vim.hl.hl_op()", {})
 
 vim.cmd.packadd("nvim.undotree")
 vim.keymap.set("n", "<leader>u", require("undotree").open)
